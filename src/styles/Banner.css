@@ -1,0 +1,35 @@
+.status-banner {
+  position: absolute;
+  top: 75px; /* Adjust based on navbar height */
+  left: 0;
+  width: 100%;
+  background: linear-gradient(90deg, #FA7C7C 0%, #F89647 100%);
+  color: white;
+  text-align: center;
+  padding: 10px 15px;
+  font-family: "Poppins", sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  z-index: 99998; /* Just below navbar */
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.status-banner p {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.status-banner .calendar-icon {
+  font-size: 1.1rem;
+}
+
+@media (max-width: 768px) {
+  .status-banner {
+    font-size: 0.85rem;
+    padding: 6px 10px;
+  }
+}
