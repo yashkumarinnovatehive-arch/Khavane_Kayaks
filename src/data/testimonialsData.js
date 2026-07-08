@@ -18,7 +18,7 @@ const testimonialsData = [
       "We chose the sunset slot for kayaking, and wow—what a view! The sky turned golden and reflected beautifully off the water while we paddled through mangroves. It was peaceful, surreal, and honestly one of the best sunsets I've ever experienced.",
     name: "Shweta Sawant",
     role: "Ayurvedic Doctor, Traveller",
-    image: "IMG_0999.PNG",
+    image: "IMG_0999.jpg",
   },
   {
     text:
