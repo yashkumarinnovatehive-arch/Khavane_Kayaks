@@ -31,6 +31,32 @@ export default function Gallery() {
   const [isMobile, setIsMobile] = useState(window.innerWidth <= 600);
   const [currentIndex, setCurrentIndex] = useState(0);
 
+  const [touchStart, setTouchStart] = useState(null);
+  const [touchEnd, setTouchEnd] = useState(null);
+
+  const minSwipeDistance = 50;
+
+  const onTouchStart = (e) => {
+    setTouchEnd(null);
+    setTouchStart(e.targetTouches[0].clientX);
+  };
+
+  const onTouchMove = (e) => setTouchEnd(e.targetTouches[0].clientX);
+
+  const onTouchEnd = () => {
+    if (!touchStart || !touchEnd) return;
+    const distance = touchStart - touchEnd;
+    const isLeftSwipe = distance > minSwipeDistance;
+    const isRightSwipe = distance < -minSwipeDistance;
+
+    if (isLeftSwipe) {
+      setCurrentIndex((prev) => (prev + 1) % mobileLoop.length);
+    }
+    if (isRightSwipe) {
+      setCurrentIndex((prev) => (prev === 0 ? mobileLoop.length - 1 : prev - 1));
+    }
+  };
+
   useEffect(() => {
     const handleResize = () => setIsMobile(window.innerWidth <= 600);
     window.addEventListener("resize", handleResize);
@@ -55,7 +81,12 @@ export default function Gallery() {
         
         {/* MOBILE VIEW: Show ONE image from the 17-image loop */}
         {isMobile ? (
-          <div className="gallery-grid is-mobile-slider">
+          <div 
+            className="gallery-grid is-mobile-slider"
+            onTouchStart={onTouchStart}
+            onTouchMove={onTouchMove}
+            onTouchEnd={onTouchEnd}
+          >
             <div className="g-item" onClick={() => setViewer(mobileLoop[currentIndex])}>
               {/* Use the index as part of the key to trigger the animation every swap */}
               <img 

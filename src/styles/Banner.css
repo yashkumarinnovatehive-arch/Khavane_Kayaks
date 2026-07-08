@@ -1,5 +1,5 @@
 .status-banner {
-  position: absolute;
+  position: fixed; /* Keep it visible under navbar when scrolling */
   top: 75px; /* Adjust based on navbar height */
   left: 0;
   width: 100%;
@@ -17,10 +17,8 @@
 .status-banner p {
   margin: 0;
   padding: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
+  line-height: 1.4;
+  /* Remove flex so text wraps naturally inline */
 }
 
 .status-banner .calendar-icon {
@@ -32,4 +30,12 @@
     font-size: 0.85rem;
     padding: 6px 10px;
   }
+}
+
+.status-banner .highlight-date {
+  font-weight: 800;
+  color: #ffe600; /* Bright yellow to pop out from orange/red gradient */
+  background: rgba(0, 0, 0, 0.15); /* Slight dark background to make it punchier */
+  padding: 2px 6px;
+  border-radius: 4px;
 }

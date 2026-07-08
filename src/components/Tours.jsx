@@ -39,6 +39,32 @@ const Tours = () => {
     },
   ];
 
+  const [touchStart, setTouchStart] = useState(null);
+  const [touchEnd, setTouchEnd] = useState(null);
+
+  const minSwipeDistance = 50;
+
+  const onTouchStart = (e) => {
+    setTouchEnd(null);
+    setTouchStart(e.targetTouches[0].clientX);
+  };
+
+  const onTouchMove = (e) => setTouchEnd(e.targetTouches[0].clientX);
+
+  const onTouchEnd = () => {
+    if (!touchStart || !touchEnd) return;
+    const distance = touchStart - touchEnd;
+    const isLeftSwipe = distance > minSwipeDistance;
+    const isRightSwipe = distance < -minSwipeDistance;
+
+    if (isLeftSwipe) {
+      setCurrentSlide((prev) => (prev === tourCards.length - 1 ? 0 : prev + 1));
+    }
+    if (isRightSwipe) {
+      setCurrentSlide((prev) => (prev === 0 ? tourCards.length - 1 : prev - 1));
+    }
+  };
+
   useEffect(() => {
     const handleResize = () => setIsMobile(window.innerWidth <= 768);
     window.addEventListener("resize", handleResize);
@@ -72,7 +98,12 @@ const Tours = () => {
       </div>
 
       {/* Grid Container: Only applies 'is-mobile-slider' class on mobile */}
-      <div className={`tours-grid ${isMobile ? "is-mobile-slider" : ""}`}>
+      <div 
+        className={`tours-grid ${isMobile ? "is-mobile-slider" : ""}`}
+        onTouchStart={isMobile ? onTouchStart : undefined}
+        onTouchMove={isMobile ? onTouchMove : undefined}
+        onTouchEnd={isMobile ? onTouchEnd : undefined}
+      >
         {tourCards.map((card, index) => (
           <div
             key={card.title}

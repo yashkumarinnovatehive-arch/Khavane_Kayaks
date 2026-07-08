@@ -23,8 +23,45 @@ const Testimonials = () => {
 
   const testimonial = testimonialsData[activeIndex];
 
+  const [touchStart, setTouchStart] = useState(null);
+  const [touchEnd, setTouchEnd] = useState(null);
+
+  // Minimum swipe distance
+  const minSwipeDistance = 50;
+
+  const onTouchStart = (e) => {
+    setTouchEnd(null);
+    setTouchStart(e.targetTouches[0].clientX);
+  };
+
+  const onTouchMove = (e) => {
+    setTouchEnd(e.targetTouches[0].clientX);
+  };
+
+  const onTouchEnd = () => {
+    if (!touchStart || !touchEnd) return;
+    const distance = touchStart - touchEnd;
+    const isLeftSwipe = distance > minSwipeDistance;
+    const isRightSwipe = distance < -minSwipeDistance;
+
+    if (isLeftSwipe) {
+      // next
+      setActiveIndex((prev) => (prev === testimonialsData.length - 1 ? 0 : prev + 1));
+    }
+    if (isRightSwipe) {
+      // prev
+      setActiveIndex((prev) => (prev === 0 ? testimonialsData.length - 1 : prev - 1));
+    }
+  };
+
   return (
-    <section className="testimonials-section reveal" id="testimonials">
+    <section 
+      className="testimonials-section reveal" 
+      id="testimonials"
+      onTouchStart={onTouchStart}
+      onTouchMove={onTouchMove}
+      onTouchEnd={onTouchEnd}
+    >
       <div className="testimonials-header reveal">
   <h2 className="testimonials-title">Testimonials</h2>
 </div>

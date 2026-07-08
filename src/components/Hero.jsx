@@ -4,7 +4,7 @@ import heroVideo from "../assets/videos/hero-video.mp4";
 const Hero = () => {
   const videoRef = useRef(null);
   const overlayRef = useRef(null);
-  const [showCTA, setShowCTA] = useState(false);
+  const [showCTA, setShowCTA] = useState(true);
 
   const scrollToBookingForm = () => {
     const formSection = document.getElementById("booking-form");
@@ -43,8 +43,7 @@ const Hero = () => {
         overlayRef.current.style.transform = `translateY(${y * -0.1}px)`;
       }
 
-      // Show CTA only after small scroll
-      setShowCTA(y > 120);
+      // CTA is always visible (shown from page load)
     };
 
     window.addEventListener("scroll", onScroll);
@@ -73,14 +72,12 @@ const Hero = () => {
         <p className="hero-subtitle">Welcome to Khavane Kayaks</p>
         <p className="hero-tagline">Paddle slow. Feel more.</p>
 
-        {showCTA && (
-          <button
-            className="hero-cta"
-            onClick={scrollToBookingForm}
-          >
-            Book Your Adventure
-          </button>
-        )}
+        <button
+          className="hero-cta"
+          onClick={scrollToBookingForm}
+        >
+          Book Your Adventure
+        </button>
       </div>
 
       <div className="scroll-indicator">↓</div>

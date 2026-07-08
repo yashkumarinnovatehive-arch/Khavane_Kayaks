@@ -40,7 +40,7 @@ const Footer = () => {
         </div>
 
         {/* CONTACT INFO */}
-        <div className="footer-column">
+        <div className="footer-column footer-col-contact">
           <h3>Contact Us</h3>
           <ul className="contact-info">
             <li>

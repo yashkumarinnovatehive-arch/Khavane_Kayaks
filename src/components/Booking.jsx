@@ -45,31 +45,27 @@ const Booking = ({ onSelectPackage }) => {
               </ul>
 
               <button
-  className="btn-primary"
-  onClick={() => {
-    onSelectPackage(pkg.title);
+                className="btn-primary"
+                onClick={() => {
+                  onSelectPackage(pkg.title);
 
-    setTimeout(() => {
-      const form = document.getElementById("booking-form");
-      scrollToBookingForm();
+                  setTimeout(() => {
+                    const form = document.getElementById("booking-form");
+                    scrollToBookingForm();
 
-      form?.classList.add("flash");
+                    form?.classList.add("flash");
 
-      setTimeout(() => form?.classList.remove("flash"), 1200);
-    }, 200);
-  }}
->
-  Book Now
-</button>
+                    setTimeout(() => form?.classList.remove("flash"), 1200);
+                  }, 200);
+                }}
+              >
+                Book Now
+              </button>
             </div>
           ))}
         </div>
       </section>
 
-      {/* =========================
-    PAPER TEAR DIVIDER
-========================== */}
-<div className="paper-tear-divider" />
     </>
   );
 };

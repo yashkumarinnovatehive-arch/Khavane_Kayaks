@@ -6,7 +6,6 @@ import About from "../components/About";
 import Tours from "../components/Tours";
 import Gallery from "../components/Gallery";
 import Testimonials from "../components/Testimonials";
-import WaveDivider from "../components/WaveDivider";
 import Booking from "../components/Booking";
 import BookingForm from "../components/BookingForm";
 import Contact from "../components/Contact";
@@ -27,7 +26,6 @@ const Home = () => {
       <Tours />
       <Gallery />
       <Testimonials />
-      <WaveDivider />
 
       {/* STEP 1: Select Package */}
       <Booking onSelectPackage={setSelectedPackage} />

@@ -45,7 +45,7 @@ const BookingForm = ({ selectedPackage }) => {
           <div className="form-success-message" style={{ textAlign: 'center', padding: '40px 20px' }}>
             <div style={{ fontSize: '3rem', marginBottom: '10px' }}>🚣‍♀️</div>
             <h4>Booking Request Sent!</h4>
-            <p>Check your Google Sheet; your adventure is logged.</p>
+            <p>We will contact you shortly to confirm your adventure.</p>
             <button className="hero-cta" onClick={() => setSubmitted(false)} style={{ cursor: 'pointer', marginTop: '20px' }}>
               Book Another
             </button>

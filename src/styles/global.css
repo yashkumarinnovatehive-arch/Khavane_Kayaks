@@ -364,8 +364,9 @@ h3 {
    HERO
 ========================= */
 .hero {
-  position: relative;
+  position: relative; /* Keep it safe */
   height: 100vh;
+  height: 100dvh; /* Fixes mobile clipping */
   width: 100%;
   overflow: hidden;
 }
@@ -455,14 +456,15 @@ h3 {
 
 @media (max-width: 768px) {
   .hero-title {
-    font-size: 2.8rem;   /* Larger than Option 1, but fits because of the wrap */
+    font-size: 3.5rem;   /* Match original site size */
     display: flex;       /* Use flex to handle the spans */
     flex-direction: column; /* Stacks 'Khavane' on top of 'Kayaks' */
     align-items: center;
-    gap: 1px;            /* Small space between the two words */
+    gap: 0px;            /* Match original site tight spacing */
     letter-spacing: 2px;
-  
-}
+    margin-bottom: 24px;
+    line-height: 1.1;
+  }
 
   .hero-subtitle {
     font-size: 1.1rem;
@@ -607,7 +609,7 @@ h3 {
 
 .tours-section {
   position: relative;
-  padding: 120px 20px;
+  padding: 40px 20px 80px;
   background: var(--light-bg);
   overflow: hidden;
 }
@@ -665,7 +667,7 @@ h3 {
    CONTACT
 ========================= */
 .contact {
-  padding: 100px 20px;
+  padding: 80px 20px;
   background: var(--light-bg);
 }
 
@@ -797,7 +799,7 @@ h3 {
 
 .about-section {
   position: relative;
-  padding: 140px 20px;
+  padding: 80px 20px 40px;
   background: linear-gradient(
     to bottom,
     #000000 0%,
@@ -1398,7 +1400,7 @@ h3 {
 .testimonials-section {
   position: relative;
   background: #173c35;
-  padding: 160px 20px 200px; /* extra space for wave */
+  padding: 60px 20px 120px; /* reduced top space and space for wave */
   overflow: hidden;
 }
 
@@ -1647,7 +1649,7 @@ h3 {
 }
 
 .testimonials-section {
-  padding-top: 160px;   /* pushes content below navbar */
+  /* Removed 160px padding-top override that caused a massive gap */
 }
 
 /* =========================
@@ -1657,7 +1659,7 @@ h3 {
 .booking-section {
   position: relative;
   margin-top: -1px; /* kills seam */
-  padding: 180px 20px;
+  padding: 10px 20px 40px;
   z-index: 5;
   background: linear-gradient(
     180deg,
@@ -2161,7 +2163,7 @@ h3 {
 
 .booking-form-wrapper {
   position: relative;
-  padding: 120px 20px 140px;
+  padding: 60px 20px 80px;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -2777,8 +2779,27 @@ h3 {
 
 @media (max-width: 900px) {
   .footer-container {
-    grid-template-columns: 1fr;
-    gap: 50px;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 15px;
+  }
+  
+  .footer-column:first-child {
+    grid-column: span 2;
+  }
+
+  .footer-column h3 {
+    font-size: 1.25rem;
+    margin-bottom: 12px;
+  }
+
+  .footer-links li {
+    margin-bottom: 8px;
+  }
+
+  .contact-info li {
+    font-size: 0.85rem;
+    gap: 8px;
+    margin-bottom: 10px;
   }
 
   .footer {
@@ -3177,3 +3198,59 @@ h3 {
     color: #000 !important;
   }
 }
+
+
+/* =========================
+   MOBILE UI FIXES (RESTORED)
+========================= */
+
+@media (max-width: 900px) {
+  /* Remove Empty Spaces */
+  .tours-section {
+    padding-top: 80px !important;
+    padding-bottom: 130px !important; /* ensure dots are above wave */
+  }
+
+  .booking-section {
+    padding-top: 10px !important;
+    padding-bottom: 60px !important;
+  }
+
+  .booking-form-wrapper {
+    padding-top: 40px !important;
+    padding-bottom: 60px !important;
+  }
+
+  .contact-section {
+    padding-top: 60px !important;
+    padding-bottom: 60px !important;
+  }
+
+  .testimonials-section {
+    padding-top: 80px !important;
+    padding-bottom: 140px !important; /* ensure dots are above wave */
+  }
+}
+
+/* Footer Alignment Mobile */
+@media (max-width: 900px) {
+  .footer-container {
+    text-align: left;
+  }
+  .footer-links {
+    display: inline-block;
+    text-align: left;
+  }
+  .contact-info li {
+    justify-content: flex-start;
+  }
+  .footer-links a:hover {
+    padding-left: 0; 
+  }
+}
+
+/* Ensure body scroll is smooth and not blocked */
+body {
+  overflow-x: hidden;
+}
+
